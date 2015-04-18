@@ -71,3 +71,24 @@ luarocks install rocks/gnuplot-scm-1.rockspec
 Last, there's two files that don't change much at all.
 
 # post-link.sh
+```bash
+# Let luarocks know that we've installed a new project
+luarocks-admin make_manifest
+```
+
+# pre-unlink.sh
+```
+# Be a good citizen and update the luarocks manifest when we remove a package
+luarocks remove gnuplot
+```
+
+# Building
+The files above are pretty much it. Place them in an appropriately named directory (`recipes/gnuplot` in this case).
+
+> pwd
+~/recipes
+> conda build gnuplot
+# ... all kindsa stuff.
+# ... just make sure that you see `TEST END` at the end of the build, and no errors crop up.
+# ... if you want to try installing it and playing with the package, then do
+> conda install gnuplot --use-local -y
