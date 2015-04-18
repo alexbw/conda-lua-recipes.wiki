@@ -4,7 +4,9 @@ Conda: http://conda.pydata.org/docs/build.html
 Luarocks: https://github.com/keplerproject/luarocks/wiki/Installation-instructions-for-Unix
 ```
 
-There are four main files. I'll go over each using `gnuplot` as an example, with additional comments inline. 
+There are four main files. I'll go over each using `gnuplot` as an example, with additional comments inline.  
+
+[You can also peep the files in the repo for reference](https://github.com/alexbw/conda-lua-recipes/tree/master/gnuplot)
 
 - meta.yaml
 - build.sh
