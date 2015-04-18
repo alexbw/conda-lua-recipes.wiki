@@ -84,7 +84,7 @@ luarocks remove gnuplot
 
 # Building
 The files above are pretty much it. Place them in an appropriately named directory (`recipes/gnuplot` in this case).
-
+```
 > pwd
 ~/recipes
 > conda build gnuplot
@@ -92,3 +92,4 @@ The files above are pretty much it. Place them in an appropriately named directo
 # ... just make sure that you see `TEST END` at the end of the build, and no errors crop up.
 # ... if you want to try installing it and playing with the package, then do
 > conda install gnuplot --use-local -y
+```
