@@ -1,0 +1,73 @@
+There are four main files. I'll go over each using `gnuplot` as an example, with additional comments inline. 
+
+- meta.yaml
+- build.sh
+- post-link.sh
+- pre-unlink.sh
+
+# meta.yaml
+This file specifies the overall architecture and providence of the package. Here is an example `meta.yaml` file from `gnuplot`.
+
+```yaml
+# Pretty standard, just name and version. 
+# NOTE: It seems like you CANNOT have non-numeric versions, e.g. scm-1. I got weird bugs then.
+# I prefix all lua packages with lua-, to avoid future name collisions with non-lua packages in the conda ecosystem.
+package:
+  name: lua-gnuplot
+  version: 1.0
+
+# You can load code from github, or from a tarball at a URL.
+# Consult http://conda.pydata.org/docs/build.html for all formats. 
+# When possible, use git_tag, instead of git_rev. It's cleaner.
+source:
+  git_url: git@github.com:torch/gnuplot.git
+  git_rev: 35f4250471217f66329781e2818c9ef8cbe7b5f3
+
+# Leave this section as is.
+build:
+  number: 0
+  detect_binary_files_with_prefix: true
+
+# Two different requirements sections — 
+# Those packages required for building, and those required for running. 
+requirements:
+  build:
+    - luajit
+    - luarocks
+    - lua-torch7
+    - lua-paths
+  run:
+    - luajit
+    - lua-torch7
+
+# Could do much more extensive testing, and should for packages with tests.
+# For now, just trying to import the package is a big enough hurdle.
+test:
+  commands:
+    - luajit -e "require 'gnuplot'"
+
+# Usually gleaned from the rockspec. 
+about:
+  home: https://github.com/torch/gnuplot
+  license: BSD
+```
+
+Nowhere in the meta.yaml file do I specify how to actually build the project (although you can). For that, i rely on a separate `build.sh` file.
+
+# build.sh
+
+Here's an example build.sh file. It does not vary much for almost every lua package I've built so far.
+```bash
+# Make sure luarocks can see all dependencies
+# e.g. if we've just installed a bunch of lua packages by copying, it won't know they've been installed,
+# but we can make luarocks see those packages by running this command.
+luarocks-admin make_manifest
+
+# Install gnuplot
+# (rely on the rockspec for doing the heavy lifting, if there is any)
+luarocks install rocks/gnuplot-scm-1.rockspec
+```
+
+Last, there's two files that don't change much at all.
+
+# post-link.sh
