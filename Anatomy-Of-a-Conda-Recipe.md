@@ -97,7 +97,14 @@ The files above are pretty much it. Place them in an appropriately named directo
 ~/recipes
 > conda build gnuplot
 # ... all kindsa stuff.
-# ... just make sure that you see `TEST END` at the end of the build, and no errors crop up.
+# ... NOTE WARNING ALERT:
+# ... If you see ANYTHING installing into $HOME or /usr/local or something other than 
+# ... the build environment directory (should be like $HOME/anaconda/envs/_build/ or something of the like)
+# ... then STOP immediately and make sure that all of your cmake $PREFIXs and what not are set to build and install
+# ... only LOCALLY and not globally on the system. This is a key point for getting these packages to be relocatable
+# ... and installable.
+# ... 
+# ... Also make sure that you see `TEST END` at the end of the build, and no errors crop up.
 # ... if you want to try installing it and playing with the package, then do
 > conda install gnuplot --use-local -y
 ```
