@@ -78,16 +78,29 @@ luarocks-admin make_manifest
 luarocks install rocks/gnuplot-scm-1.rockspec
 ```
 
-Last, there's two files that don't change much at all.
+Last, there's two files that don't change much at all. If you're not installing a Lua package, they might not even be necessary. 
 
 # post-link.sh
 ```bash
+# This code gets called right after conda is done installing your package.
+# Perhaps you need to do some extra set up, like registering a package with a user's 
+# package manager (like we're going to do below), or symlinking some config files
+# into $HOME, for example. Anything that build.sh doesn't cover, you can do here.
+# However! Note that conda won't know to undo what you do here if the package gets removed!
+# That's what the next file, "pre-unlink.sh" is for.
+
 # Let luarocks know that we've installed a new project
 luarocks-admin make_manifest
 ```
 
 # pre-unlink.sh
-```
+```bash
+# This code gets called right before the package is removed from the user's conda setup.
+# You don't have to remove files that are created during the build process. However,
+# perhaps e.g. you symlinked some config files into $HOME, or registered a package
+# with a package manager (like we do with luarocks). You'll have to undo that manually,
+# because conda might not know you did that.
+
 # Be a good citizen and update the luarocks manifest when we remove a package
 luarocks remove gnuplot
 ```
