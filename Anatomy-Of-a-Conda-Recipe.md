@@ -4,7 +4,9 @@ Conda: http://conda.pydata.org/docs/build.html
 Luarocks: https://github.com/keplerproject/luarocks/wiki/Installation-instructions-for-Unix
 ```
 
-There are four main files. I'll go over each using `gnuplot` as an example, with additional comments inline.  
+There are four main files. I'll go over each using `lua-gnuplot` as an example of building a Lua package, with additional comments inline.
+
+If you're interested in building binary packages, you can check out the files for e.g. [fftw](https://github.com/alexbw/conda-lua-recipes/tree/master/fftw). The principles are the same, but with the (perhaps) more familiar `make` toolchain instead of the `luarocks` toolchain. Note in `fftw`'s `build.sh` file that I'm spamming `$PREFIX`. A central difficulty/goal in conda is to get the package to install in local directory, not broadly on a user's system. Conda takes care of portability if you can really get a package to install in whatever conda sets `$PREFIX` to.
 
 [You can also peep the files in the repo for reference](https://github.com/alexbw/conda-lua-recipes/tree/master/gnuplot)
 
